@@ -1,6 +1,7 @@
-<b> <h1> Welcome to the yingtools2 tutorial, this will walk you through some of the functions available in this package
+<b> <h1> Welcome to the yingtools2 tutorial! 
+<h3> This will walk you through some of the functions available in this package
 
-Let's start by loading the package and data from 94 bone marrow transplant patients published in CID(2012). You will also need `dplyr`, `ggplot2`, and `phyloseq` installed<br><br>
+Let's start by loading the package and data from 94 bone marrow transplant patients [published in CID(2012)](https://www.ncbi.nlm.nih.gov/pubmed/22718773). You will also need to have `dplyr`, `ggplot2`, and `phyloseq` installed<br><br>
 `library(dplyr)`<br>
 `library(ggplot2)`<br>
 `library(yingtools2)`<br>
@@ -33,7 +34,7 @@ Melt our phyloseq object into a taxonomy/abundance table<br>
 
     t <- get.otu.melt(sub)
 
-Plot patient abundances:<br>
+Plot patient abundances using ggplot2<br>
 
     t %>%
         arrange(taxon) %>%
