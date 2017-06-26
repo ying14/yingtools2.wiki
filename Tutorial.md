@@ -17,27 +17,68 @@ You'll notice several dataframes: <br><br>
 There's also a phyloseq object called `cid94` that contains microbiota data including stool sample information, otu count data, a taxonomy table, phylogenetic tree, and the reference sequences for each otu
 
 ***
-
+<h2> Quick Look </h2>
 Let's dive right in. Suppose we want to look at the microbiota of patients who had positive blood cultures for the pathogen "Klebsiella pneumoniae":<br>
 
-Create a subset of patients that had positive blood cultures with Klebsiella pneumoniae<br>
+1. Create a subset of patients that had positive blood cultures with Klebsiella pneumoniae<br>
 
-    kleb <- pt.cid94 %>%
-        left_join(bsi) %>%
-        filter(organism=="Klebsiella pneumoniae")
+        kleb <- pt.cid94 %>%
+            left_join(bsi) %>%
+            filter(organism=="Klebsiella pneumoniae")
 
-Subset our phyloseq object to containing only the patients subsetted above using phyloseq<br>
+2. Subset our phyloseq object to containing only the patients subsetted above using phyloseq<br>
 
-    sub <- subset_samples(cid94,Patient_ID %in% kleb$Patient_ID)
+        sub <- subset_samples(cid94,Patient_ID %in% kleb$Patient_ID)
 
-Melt our phyloseq object into a taxonomy/abundance table<br>
+3. Melt our phyloseq object into a taxonomy/abundance table and get CID color palette<br>
 
-    t <- get.otu.melt(sub)
+         t <- get.otu.melt(sub) %>%
+          rename(Species=taxon)
 
-Plot patient abundances using ggplot2<br>
+        pal <- get.yt.palette(t)
 
-    t %>%
-        arrange(taxon) %>%
-        ggplot() +
-        geom_bar(aes(x=sample,y=pctseqs,fill=taxon),stat="identity",position="fill") +
-        facet_grid(. ~ Patient_ID,scales="free_x")
+4. Plot patient abundances using ggplot2<br>
+
+        t %>%
+           arrange(Species) %>%
+           ggplot() +
+           geom_bar(aes(x=sample,y=pctseqs,fill=Species),stat="identity",position="fill") +
+           facet_grid(. ~ Patient_ID,scales="free_x") +
+           scale_fill_manual(values=pal)
+
+5. Did any of these patients have detectable Klebsiella in their microbiota?<br>
+
+        t <- get.otu.melt(sub,filter.zero=F) %>%
+         rename(Species=taxon)
+
+        t %>%
+           filter(Species=="Klebsiella pneumoniae") %>%
+           ggplot() +
+           geom_bar(aes(x=sample,y=pctseqs,fill=Species),stat="identity",position="fill") +
+           facet_grid(. ~ Patient_ID,scales="free_x") +
+           scale_fill_manual(values=pal)
+***
+<h2> Figure 1 from CID (2012) </h2><br>
+[Fig1 Pubmed](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3657523/figure/CIS580F1/) <br>
+<br>
+1. Estimate Alpha Diversity using Phyloseq, clean up Sample_IDs
+
+        alpha <- estimate_richness(cid94) %>%
+          mutate(Sample_ID=row.names(.),
+                 Sample_ID=gsub("X","",Sample_ID))
+
+2. Get sample data
+
+        samp <- get.samp(cid94)
+
+3. Join and plot
+
+        alpha %>%
+          left_join(samp) %>%
+          ggplot(aes(x=day,y=Shannon)) +
+          geom_point() +
+          geom_smooth() +
+          xlab("Transplant Day") +
+          geom_vline(xintercept=0,linetype="dashed")
+
+***
