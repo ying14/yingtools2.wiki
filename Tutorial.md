@@ -86,6 +86,8 @@ Let's dive right in. Suppose we want to look at the microbiota of patients who h
 
         gg.stack(g2,g1,heights=c(1,2))
 
+![](https://github.com/ying14/yingtools2/blob/master/data/ggstack_sample.png)
+
 ***
 <h2> Figure 1 from CID (2012) </h2><br>
 [Fig1 Pubmed](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3657523/figure/CIS580F1/) <br>
