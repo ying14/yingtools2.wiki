@@ -40,11 +40,12 @@ Let's dive right in. Suppose we want to look at the microbiota of patients who h
 4. Plot patient abundances using ggplot2<br>
 
         t %>%
-           arrange(Species) %>%
-           ggplot() +
-           geom_bar(aes(x=sample,y=pctseqs,fill=Species),stat="identity",position="fill") +
-           facet_grid(. ~ Patient_ID,scales="free_x") +
-           scale_fill_manual(values=pal)
+          rename(taxon=Species) %>%
+          arrange(Kingdom,Phylum,Class,Order,Family,Genus,taxon) %>%
+          ggplot() +
+          geom_bar(aes(x=sample,y=pctseqs,fill=taxon),stat="identity",position="fill") +
+          facet_grid(. ~ Patient_ID,scales="free_x",space="free")+
+          scale_fill_manual(values=pal)
 
 5. Did any of these patients have detectable Klebsiella in their microbiota?<br>
 
@@ -52,11 +53,39 @@ Let's dive right in. Suppose we want to look at the microbiota of patients who h
          rename(Species=taxon)
 
         t %>%
-           filter(Species=="Klebsiella pneumoniae") %>%
+           filter(Genus=="Klebsiella") %>%
            ggplot() +
-           geom_bar(aes(x=sample,y=pctseqs,fill=Species),stat="identity",position="fill") +
-           facet_grid(. ~ Patient_ID,scales="free_x") +
-           scale_fill_manual(values=pal)
+           geom_bar(aes(x=sample,y=pctseqs,fill=Species),stat="identity") +
+           facet_grid(. ~ Patient_ID,scales="free_x",space="free") +
+           scale_fill_manual(values=pal) +
+           ylab("% Klebsiella Relative Abundance")
+
+6. Look at single patient time series, when did they get blood stream infection? Using gg.stack, we can make stacks of multiple ggplot objects
+
+       g1 <- t %>%
+          rename(taxon=Species) %>%
+           filter(Patient_ID==unique(kleb$Patient_ID)[2]) %>%
+           arrange(Kingdom,Phylum,Class,Order,Family,Genus,taxon) %>%
+           ggplot() +
+           geom_bar(aes(x=day,y=pctseqs,fill=taxon),stat="identity",position="fill") +
+           scale_fill_manual(values=pal)  +
+           xlim(c(-15,30)) +
+           ylab("16S")
+
+         g2 <- bsi %>%
+           filter(Patient_ID==unique(kleb$Patient_ID)[2]) %>%
+           ggplot() +
+           geom_point(aes(x=startday,y=0),color="red",size=3) +
+           geom_segment(aes(x=startday,xend=endday,y=0,yend=0),color="red",size=7) +
+           geom_text(aes(x=((startday+endday)/2),y=0,label=organism),angle=0) +
+           xlim(c(-15,30)) +
+           ylab("Blood Culture Result") +
+           theme(axis.text.y=element_blank(),
+                 axis.ticks.y=element_blank())
+           
+
+        gg.stack(g2,g1,heights=c(1,2))
+
 ***
 <h2> Figure 1 from CID (2012) </h2><br>
 [Fig1 Pubmed](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3657523/figure/CIS580F1/) <br>
@@ -80,5 +109,7 @@ Let's dive right in. Suppose we want to look at the microbiota of patients who h
           geom_smooth() +
           xlab("Transplant Day") +
           geom_vline(xintercept=0,linetype="dashed")
+
+![](https://github.com/ying14/yingtools2/blob/master/data/fig1.png)
 
 ***
