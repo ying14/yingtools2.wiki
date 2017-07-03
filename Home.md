@@ -4,5 +4,7 @@ To install in R run:<br>
     devtools::install_github("ying14/yingtools2")
 
 ***
-[Jump to the Tutorial](https://github.com/ying14/yingtools2/wiki/Tutorial) for more information
-***
+For more information, see the tutorials:
+1. [Introductory Tutorial using CID94 Data](https://github.com/ying14/yingtools2/wiki/Tutorial)
+2. [Working with Phyloseq objects](https://github.com/ying14/yingtools2/wiki/Working-with-Phyloseq-Objects)
+<br>
