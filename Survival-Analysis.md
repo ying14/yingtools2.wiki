@@ -1,7 +1,7 @@
 ***
 <h3> Survival Analysis from CID (2012)</h3>
 
-yingtools2 contains a function for running univariate and multivariate cox proportional hazards modeling, but this requires a few dependencies:
+yingtools2 contains functions for running univariate and multivariate cox proportional hazards modeling, but this requires a few dependencies:
 
 `library(plyr)`<br>
 `library(dplyr)`<br>
@@ -9,7 +9,7 @@ yingtools2 contains a function for running univariate and multivariate cox propo
 `library(yingtools2)`<br>
 `data("cid94")`<br>
 
-Be sure to load `plyr` before `dplyr`
+Of note, be sure to load `plyr` before `dplyr`
 ***
 <h3>1. Univariate Analysis </h3>
 
