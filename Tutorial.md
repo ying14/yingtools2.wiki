@@ -56,9 +56,9 @@ Let's dive right in. Suppose we want to look at the microbiota of patients who h
         t %>%
            filter(Genus=="Klebsiella") %>%
            ggplot() +
-           geom_bar(aes(x=sample,y=pctseqs,fill=Species),stat="identity") +
+           geom_bar(aes(x=sample,y=pctseqs,fill=Genus),stat="identity") +
            facet_grid(. ~ Patient_ID,scales="free_x",space="free") +
-           scale_fill_manual(values=pal) +
+           scale_fill_manual(values="red") +
            ylab("% Klebsiella Relative Abundance")
 
 ![](https://github.com/ying14/yingtools2/blob/master/data/5_klebsiella_abundance.png)
