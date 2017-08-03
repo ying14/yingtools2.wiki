@@ -46,6 +46,7 @@ Let's dive right in. Suppose we want to look at the microbiota of patients who h
           geom_bar(aes(x=sample,y=pctseqs,fill=taxon),stat="identity",position="fill") +
           facet_grid(. ~ Patient_ID,scales="free_x",space="free")+
           scale_fill_manual(values=pal)
+![](https://github.com/ying14/yingtools2/blob/master/data/4_plot_klebsiella_pts.png)
 
 5. Did any of these patients have detectable Klebsiella in their microbiota?<br>
 
@@ -59,6 +60,8 @@ Let's dive right in. Suppose we want to look at the microbiota of patients who h
            facet_grid(. ~ Patient_ID,scales="free_x",space="free") +
            scale_fill_manual(values=pal) +
            ylab("% Klebsiella Relative Abundance")
+
+![](https://github.com/ying14/yingtools2/blob/master/data/5_klebsiella_abundance.png)
 
 6. Look at single patient time series, when did they get blood stream infection? Using gg.stack, we can make stacks of multiple ggplot objects
 
