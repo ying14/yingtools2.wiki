@@ -7,5 +7,5 @@ To install in R run:<br>
 For more information, see the tutorials:
 1. [Introductory Tutorial using CID94 Data](https://github.com/ying14/yingtools2/wiki/Tutorial)
 2. [Working with Phyloseq objects](https://github.com/ying14/yingtools2/wiki/Working-with-Phyloseq-Objects)
+3. [Survival Analysis using `stcox` Function](https://github.com/ying14/yingtools2/wiki/Survival-Analysis)
 <br>
-3. [Survival Analysis with stcox function](https://github.com/ying14/yingtools2/wiki/Survival-Analysis)
