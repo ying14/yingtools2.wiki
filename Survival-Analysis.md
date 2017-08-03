@@ -32,7 +32,7 @@ Of note, be sure to load `plyr` before `dplyr`
 
 ![](https://github.com/ying14/yingtools2/blob/master/data/univariate_manyvars.png)
 
-* Notice how time dependent variables are marked with (td) in the output. Time dependent variables have corresponding columns in the dataframe with the same name with `_day` added to the variable name which contains day relative to day 0 that event occurred. Anytime you run stcox on a dataframe containing a column name with the same name with `_day` at the end, that variable will be treated as time dependent
+* Notice how time dependent variables are marked with (td) in the output. Time dependent variables have corresponding columns in the dataframe with the same name with `_day` added to the variable name which contains the day (relative to time 0) that event occurred. Anytime you run stcox on a dataframe containing a variable and column of the same name with `_day` at the end, that variable will be treated as time dependent. If you remove the `_day` column, that variable will no longer be treated as time-dependent. 
 
 ***
 <h3>3. Multivariate Analysis</h3>
