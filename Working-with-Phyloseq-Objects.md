@@ -1,5 +1,6 @@
 <br>
-yingtools2 contains functions to help modify elements of a phyloseq object. [More info on phyloseq here](https://github.com/joey711/phyloseq) 
+
+yingtools2 contains functions to help modify elements of a [phyloseq](https://github.com/joey711/phyloseq) object.
 
 ***
 
