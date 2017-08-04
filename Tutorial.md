@@ -40,10 +40,10 @@ Let's dive right in. Suppose we want to look at the microbiota of patients who h
 4. Plot patient abundances using ggplot2<br>
 
         t %>%
-          rename(taxon=Species) %>%
+          rename(Species,Species) %>%
           arrange(Kingdom,Phylum,Class,Order,Family,Genus,taxon) %>%
           ggplot() +
-          geom_bar(aes(x=sample,y=pctseqs,fill=taxon),stat="identity",position="fill") +
+          geom_bar(aes(x=sample,y=pctseqs,fill=Species),stat="identity",position="fill") +
           facet_grid(. ~ Patient_ID,scales="free_x",space="free")+
           scale_fill_manual(values=pal)
 ![](https://github.com/ying14/yingtools2/blob/master/data/4_plot_klebsiella_pts.png)
@@ -66,11 +66,11 @@ Let's dive right in. Suppose we want to look at the microbiota of patients who h
 6. Look at single patient time series, when did they get blood stream infection? Using gg.stack, we can make stacks of multiple ggplot objects
 
        g1 <- t %>%
-          rename(taxon=Species) %>%
+          rename(Species=taxon) %>%
            filter(Patient_ID==unique(kleb$Patient_ID)[2]) %>%
            arrange(Kingdom,Phylum,Class,Order,Family,Genus,taxon) %>%
            ggplot() +
-           geom_bar(aes(x=day,y=pctseqs,fill=taxon),stat="identity",position="fill") +
+           geom_bar(aes(x=day,y=pctseqs,fill=Species),stat="identity",position="fill") +
            scale_fill_manual(values=pal)  +
            xlim(c(-15,30)) +
            ylab("16S")
