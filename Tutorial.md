@@ -40,8 +40,7 @@ Let's dive right in. Suppose we want to look at the microbiota of patients who h
 4. Plot patient abundances using ggplot2<br>
 
         t %>%
-          rename(Species,Species) %>%
-          arrange(Kingdom,Phylum,Class,Order,Family,Genus,taxon) %>%
+          arrange(Kingdom,Phylum,Class,Order,Family,Genus,Species) %>%
           ggplot() +
           geom_bar(aes(x=sample,y=pctseqs,fill=Species),stat="identity",position="fill") +
           facet_grid(. ~ Patient_ID,scales="free_x",space="free")+
