@@ -84,6 +84,9 @@ Let's dive right in. Suppose we want to look at the microbiota of patients who h
            theme(axis.text.y=element_blank(),
                  axis.ticks.y=element_blank())
            
+        library(gtable)
+        library(grid)
+        libary(gridExtra)
 
         gg.stack(g2,g1,heights=c(1,2))
 
