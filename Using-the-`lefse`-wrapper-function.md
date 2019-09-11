@@ -78,7 +78,7 @@ If you do not have root access to add LEfSe to your $PATH, you can download the 
      setwd("~/Downloads/nsegata-lefse-e3cabe93a0d1/")
           
      #run the new function on the phyloseq object, specifying class and subclass variable names that must be in your sample_data slot of phyloseq object
-     lefse.tbl <- lefse2(cid94,class="Consistency")
+     lefse.tbl <- lefse2(cid.phy,class="Consistency")
           
           
      #make a lefse style barplot.. here i filtered for 2 consistencies, big LDA values:
