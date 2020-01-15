@@ -15,7 +15,7 @@ If you do not have root access to add LEfSe to your $PATH, you can download the 
               otu.levels <- otu %>% 
                 mutate(taxon = otu) %>% 
                 group_by(sample,taxon) %>% 
-                summarize(pctseqs = sum(pctseqs)) %>% 
+                dplyr::summarize(pctseqs = sum(pctseqs)) %>% 
                 mutate(taxon = gsub(" ", "_", taxon))
             }else{
               otu <- get.otu.melt(phy, sample_data = FALSE)
@@ -27,7 +27,7 @@ If you do not have root access to add LEfSe to your $PATH, you can download the 
                 otu.level$rank <- lvl
                 otu.level2 <- otu.level %>% 
                   group_by(sample, taxon,  rank) %>% 
-                  summarize(pctseqs = sum(pctseqs)) %>% 
+                  dplyr::summarize(pctseqs = sum(pctseqs)) %>% 
                   ungroup()
                 return(otu.level2)
               })
